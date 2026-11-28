@@ -1,0 +1,28 @@
+CC       = gcc
+WARN     = -Wall -Wextra -Wpedantic
+CFLAGS   = -std=c11 $(WARN) -O2 -g
+DEPFLAGS = -MMD -MP
+
+ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c \
+           src/avancados/merge.c src/avancados/quick.c src/avancados/heap.c
+
+SRCS     = src/main.c $(ALG_SRCS)
+OBJS     = $(SRCS:.c=.o)
+ALL_OBJS = $(OBJS)
+
+TARGET   = sort_main
+
+all: $(TARGET)
+
+$(TARGET): $(OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
+
+%.o: %.c
+	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
+
+clean:
+	rm -f $(ALL_OBJS) $(ALL_OBJS:.o=.d) $(TARGET)
+
+-include $(ALL_OBJS:.o=.d)
+
+.PHONY: all clean
