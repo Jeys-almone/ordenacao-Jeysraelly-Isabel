@@ -6,23 +6,33 @@ DEPFLAGS = -MMD -MP
 ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c \
            src/avancados/merge.c src/avancados/quick.c src/avancados/heap.c
 
-SRCS     = src/main.c $(ALG_SRCS)
-OBJS     = $(SRCS:.c=.o)
-ALL_OBJS = $(OBJS)
+SRCS      = src/main.c $(ALG_SRCS)
+OBJS      = $(SRCS:.c=.o)
+TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
+TEST_OBJS = $(TEST_SRCS:.c=.o)
 
-TARGET   = sort_main
+ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS))
+
+TARGET      = sort_main
+TEST_TARGET = test_basic
 
 all: $(TARGET)
 
 $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
+$(TEST_TARGET): $(TEST_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
+
+test: $(TEST_TARGET)
+	./$(TEST_TARGET)
+
 %.o: %.c
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(ALL_OBJS) $(ALL_OBJS:.o=.d) $(TARGET)
+	rm -f $(ALL_OBJS) $(ALL_OBJS:.o=.d) $(TARGET) $(TEST_TARGET)
 
 -include $(ALL_OBJS:.o=.d)
 
-.PHONY: all clean
+.PHONY: all test clean
