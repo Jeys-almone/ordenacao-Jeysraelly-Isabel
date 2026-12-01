@@ -4,7 +4,7 @@ Trabalho referente à terceira nota da disciplina de Algoritmos e Estruturas de 
 
 ## Integrantes
 Jeysraelly Almone da Silva — @Jeys-almone
-Isabel Silva de Araujo — (usuário do GitHub a adicionar)
+Isabel Silva de Araujo — (@isabel1993araujo)
 Ambiente
 
 Desenvolvido em Arch Linux. O tutorial da disciplina usa comandos de Ubuntu/Debian (apt); aqui estão os equivalentes para a sua plena execução no Arch.
