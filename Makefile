@@ -70,8 +70,8 @@ profile:
 # Benchmark dos algoritmos
 bench:
 	$(CC) $(CFLAGS) -o sort_bench src/bench.c $(ALG_SRCS)
-	./sort_bench > docs/benchmark.csv
-	@echo "Resultados em docs/benchmark.csv"
+	./sort_bench > docs/resultados.csv
+	@echo "Resultados em docs/resultados.csv"
 
 .PHONY: bench
 
