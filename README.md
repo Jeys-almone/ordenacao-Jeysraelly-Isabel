@@ -7,10 +7,17 @@ Dados do semestre de 2026.2.
 
 - Jeysraelly Almone da Silva — [@Jeys-almone](https://github.com/Jeys-almone)
 - Isabel Silva de Araujo — [@isabel1993araujo](https://github.com/isabel1993araujo)
+- Disciplina: Algoritmos e Estrutura de Dados - 2026.2
+
+
+## Sobre o projeto
+Implementação e análide se 6 algoritmos de ordenação em C: Bubble, Selection, Insertion, Merge, Quick e Heap Sort.
+
+O projeto inclui testes automatizados, cobertura, analise estatistica e profiling.
 
 ## Ambiente
 
-Desenvolvido em **Arch Linux**. O tutorial da disciplina usa comandos de
+Desenvolvido em **Arch Linux** e  **Ubuntu**. O tutorial da disciplina usa comandos de
 Ubuntu/Debian (`apt`); aqui estão os equivalentes para a execução no Arch.
 
 ### Instalação das dependências
@@ -77,3 +84,22 @@ comando termina com código de saída diferente de zero.
 ├── tests/
 └── docs/
 ```
+
+
+## Ferramentas de Análise
+
+- 'make cppcheck' - Análise estatística.
+- 'make coverage' - Cobertura de código.
+- 'make profile' - Analise de desempenho.
+- 'make bench' - Benchmark dos algoritmos.
+
+## Documentação
+
+- [Analise experimental](docs/analise.md)
+- [Cobertura](docs/cobertura.md)
+- [Profiling](docs/perfil.md)
+- [Cppcheck](docs/cppcheck.md)
+- [Uso de IA](docs/uso-ia.md)
+
+## Vídeo
+
