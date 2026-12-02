@@ -1,0 +1,55 @@
+        -:    0:Source:src/avancados/quick.c
+        -:    1:#include "../algoritmos.h"
+        -:    2:
+       46:    3:static void troca(int *a, int *b, Metricas *m) {
+       46:    4:	int aux = *a;
+       46:    5:	*a = *b;
+       46:    6:	*b = aux;
+       46:    7:	m->trocas++;
+       46:    8:}
+        -:    9:
+       22:   10:static int particiona(int v[], int esq, int dir, Metricas *m) {
+        -:   11:
+        -:   12:	//Pivo Central: evita partiçoes ruins em vetores ordenados.
+        -:   13:
+       22:   14:	int meio = esq + (dir - esq) / 2;
+       22:   15:	int pivo = v[meio];
+        -:   16:
+       22:   17:	troca(&v[meio], &v[dir], m);
+       22:   18:	int i = esq - 1;
+        -:   19:
+       73:   20:for (int j = esq; j < dir; j++) {
+       51:   21:	m->comparacoes++;
+        -:   22:
+       51:   23:	if (v[j] <= pivo) {
+       28:   24:		i++;
+       28:   25:		if (i !=j) {
+       10:   26:		   troca(&v[i], &v[j], m);
+        -:   27:		}
+        -:   28:	}
+        -:   29:}
+        -:   30:
+       22:   31:if (i + 1 != dir) {
+       14:   32:	troca(&v[i+1], &v[dir], m);
+        -:   33:	}
+       22:   34:	return i + 1;
+        -:   35:}
+        -:   36:
+       50:   37:static void ordena(int v[], int esq, int dir, Metricas *m) {
+       50:   38:	if (esq >= dir) {
+       28:   39:	   return;
+        -:   40:	}
+        -:   41:
+       22:   42:	int p = particiona(v, esq, dir, m);
+        -:   43:	
+       22:   44:	ordena(v, esq, p - 1, m);
+       22:   45:	ordena(v, p + 1, dir, m);
+        -:   46:}
+        -:   47:
+        8:   48:void quickSort(int v[], int n, Metricas *m) {
+        8:   49:	if (n < 2) {
+        2:   50:	   return;
+        -:   51:	}
+        -:   52:
+        6:   53:	ordena(v, 0, n - 1, m);
+        -:   54:}

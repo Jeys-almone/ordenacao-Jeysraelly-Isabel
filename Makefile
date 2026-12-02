@@ -36,3 +36,43 @@ clean:
 -include $(ALL_OBJS:.o=.d)
 
 .PHONY: all test clean
+
+# Analise estatica
+cppcheck:
+	cppcheck --enable=warning,style,performance,portability --std=c11 \
+		--inline-suppr --suppress=missingIncludeSystem src tests 2> docs/cppcheck_bruto.txt
+	@echo "Resultados em docs/cppcheck_bruto.txt"
+
+
+# Configuracao da cobertura
+GCOV_FLAGS = --coverage -g -O0
+
+coverage: CFLAGS = $(WARN) $(GCOV_FLAGS)
+coverage: clean test
+
+	@mkdir -p docs/gcov
+	( gcov -o src/basicos src/basicos/*.c; gcov -o src/avancados src/avancados/*.c) | tee docs/gcov/resumo.txt
+	mv *.gcov docs/gcov/
+
+# Configuracao do profiling
+PROFILE_FLAGS = -pg -g -O0
+
+N ?=50000
+ALG ?=
+
+profile:
+	$(CC) $(WARN) $(PROFILE_FLAGS) -o sort_profile $(SRCS)
+	./sort_profile $(N) $(ALG)
+	gprof sort_profile gmon.out > docs/perfil_bruto.txt
+	@echo "Profiling gerado em docs/perfil_bruto.txt"
+
+
+# Benchmark dos algoritmos
+bench:
+	$(CC) $(CFLAGS) -o sort_bench src/bench.c $(ALG_SRCS)
+	./sort_bench > docs/benchmark.csv
+	@echo "Resultados em docs/benchmark.csv"
+
+.PHONY: bench
+
+
