@@ -3,7 +3,19 @@ Flat profile:
 Each sample counts as 0.01 seconds.
   %   cumulative   self              self     total           
  time   seconds   seconds    calls  ms/call  ms/call  name    
-100.00      0.82     0.82        1   820.00   820.00  bubbleSort
+ 68.60      0.59     0.59        1   590.00   590.00  bubbleSort
+ 17.44      0.74     0.15        1   150.00   150.00  insertionSort
+ 13.95      0.86     0.12        1   120.00   120.00  selectionSort
+  0.00      0.86     0.00   737386     0.00     0.00  troca
+  0.00      0.86     0.00   455253     0.00     0.00  troca
+  0.00      0.86     0.00    74999     0.00     0.00  heapify
+  0.00      0.86     0.00    49999     0.00     0.00  intercala
+  0.00      0.86     0.00    33373     0.00     0.00  particiona
+  0.00      0.86     0.00        1     0.00     0.00  heapSort
+  0.00      0.86     0.00        1     0.00     0.00  mergeSort
+  0.00      0.86     0.00        1     0.00     0.00  ordena
+  0.00      0.86     0.00        1     0.00     0.00  ordena
+  0.00      0.86     0.00        1     0.00     0.00  quickSort
 
  %         the percentage of the total running time of the
 time       program used by this function.
@@ -41,15 +53,71 @@ notice and this notice are preserved.
 		     Call graph (explanation follows)
 
 
-granularity: each sample hit covers 4 byte(s) for 1.22% of 0.82 seconds
+granularity: each sample hit covers 4 byte(s) for 1.16% of 0.86 seconds
 
 index % time    self  children    called     name
-                0.82    0.00       1/1           main [2]
-[1]    100.0    0.82    0.00       1         bubbleSort [1]
------------------------------------------------
                                                  <spontaneous>
-[2]    100.0    0.00    0.82                 main [2]
-                0.82    0.00       1/1           bubbleSort [1]
+[1]    100.0    0.00    0.86                 main [1]
+                0.59    0.00       1/1           bubbleSort [2]
+                0.15    0.00       1/1           insertionSort [3]
+                0.12    0.00       1/1           selectionSort [4]
+                0.00    0.00       1/1           heapSort [10]
+                0.00    0.00       1/1           quickSort [14]
+                0.00    0.00       1/1           mergeSort [11]
+-----------------------------------------------
+                0.59    0.00       1/1           main [1]
+[2]     68.6    0.59    0.00       1         bubbleSort [2]
+-----------------------------------------------
+                0.15    0.00       1/1           main [1]
+[3]     17.4    0.15    0.00       1         insertionSort [3]
+-----------------------------------------------
+                0.12    0.00       1/1           main [1]
+[4]     14.0    0.12    0.00       1         selectionSort [4]
+-----------------------------------------------
+                0.00    0.00   49999/737386      heapSort [10]
+                0.00    0.00  687387/737386      heapify [7]
+[5]      0.0    0.00    0.00  737386         troca [5]
+-----------------------------------------------
+                0.00    0.00  455253/455253      particiona [9]
+[6]      0.0    0.00    0.00  455253         troca [6]
+-----------------------------------------------
+                              687387             heapify [7]
+                0.00    0.00   74999/74999       heapSort [10]
+[7]      0.0    0.00    0.00   74999+687387  heapify [7]
+                0.00    0.00  687387/737386      troca [5]
+                              687387             heapify [7]
+-----------------------------------------------
+                0.00    0.00   49999/49999       ordena [12]
+[8]      0.0    0.00    0.00   49999         intercala [8]
+-----------------------------------------------
+                0.00    0.00   33373/33373       ordena [13]
+[9]      0.0    0.00    0.00   33373         particiona [9]
+                0.00    0.00  455253/455253      troca [6]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[10]     0.0    0.00    0.00       1         heapSort [10]
+                0.00    0.00   74999/74999       heapify [7]
+                0.00    0.00   49999/737386      troca [5]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[11]     0.0    0.00    0.00       1         mergeSort [11]
+                0.00    0.00       1/1           ordena [12]
+-----------------------------------------------
+                               99998             ordena [12]
+                0.00    0.00       1/1           mergeSort [11]
+[12]     0.0    0.00    0.00       1+99998   ordena [12]
+                0.00    0.00   49999/49999       intercala [8]
+                               99998             ordena [12]
+-----------------------------------------------
+                               66746             ordena [13]
+                0.00    0.00       1/1           quickSort [14]
+[13]     0.0    0.00    0.00       1+66746   ordena [13]
+                0.00    0.00   33373/33373       particiona [9]
+                               66746             ordena [13]
+-----------------------------------------------
+                0.00    0.00       1/1           main [1]
+[14]     0.0    0.00    0.00       1         quickSort [14]
+                0.00    0.00       1/1           ordena [13]
 -----------------------------------------------
 
  This table describes the call tree of the program, and was sorted by
@@ -142,4 +210,8 @@ notice and this notice are preserved.
 
 Index by function name
 
-   [1] bubbleSort
+   [2] bubbleSort             [11] mergeSort               [4] selectionSort
+  [10] heapSort               [12] ordena (merge.c)        [6] troca (quick.c)
+   [7] heapify (heap.c)       [13] ordena (quick.c)        [5] troca (heap.c)
+   [3] insertionSort           [9] particiona (quick.c)
+   [8] intercala (merge.c)    [14] quickSort
