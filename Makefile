@@ -44,3 +44,12 @@ cppcheck:
 	@echo "Resultados em docs/cppcheck_bruto.txt"
 
 
+# Configuracao da cobertura
+GCOV_FLAGS = --coverage -g -O0
+
+coverage: CFLAGS = $(WARN) $(GCOV_FLAGS)
+coverage: clean test
+
+	@mkdir -p docs/gcov
+	( gcov -o src/basicos src/basicos/*.c; gcov -o src/avancados src/avancados/*.c) | tee docs/gcov/resumo.txt
+	mv *.gcov docs/gcov/
