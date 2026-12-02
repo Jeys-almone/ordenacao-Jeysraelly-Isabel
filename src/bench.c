@@ -12,7 +12,7 @@ typedef struct {
 } Algoritmo;
 
 static const Algoritmo ALGS [] = {
-	{"bublle", bubbleSort},
+	{"bubble", bubbleSort},
 	{"selection", selectionSort},
 	{"insertion",insertionSort},
 	{"merge", mergeSort},
@@ -34,7 +34,7 @@ static void geraEntrada(int v[], int n, const char *tipo) {
 }
 
 int main(void) {
-	int tamanhos[] = {1000, 5000, 10000, 50000};
+	int tamanhos[] = {1000, 5000, 10000, 50000, 500000};
 	const char *tipos[] = {
 		"aleatorio", "crescente", "decrescente"
 	};
@@ -42,9 +42,9 @@ int main(void) {
 	int repeticoes = 5;
 	srand(42);
 
-printf("algoritmo,n,tipo,tempo_ms,comparacoes,trocas\n");
+printf("algoritmo,tipo,n,tempo_ms,comparacoes,trocas\n");
 
-for (int t = 0; t < 4; t++) {
+for (int t = 0; t < 5; t++) {
 	int n = tamanhos[t];
 
 	int *original = malloc(n * sizeof(int));
@@ -62,6 +62,10 @@ for (int k=0; k < 3; k++) {
 	geraEntrada(original, n, tipos[k]);
 
 	for (int a = 0; a < 6; a++) {
+		if (n > 50000 && a < 3) {
+		    continue;
+	}
+
 		double tempo = 0.0;
 		unsigned long comparacoes = 0;
 		unsigned long trocas = 0;
@@ -80,8 +84,8 @@ for (int k=0; k < 3; k++) {
 		trocas += m.trocas;
 	}
 
-		printf("%s,%d,%s,%.6f,%lu,%lu\n",
-			ALGS[a].nome, n, tipos[k],
+		printf("%s,%s,%d,%.6f,%lu,%lu\n",
+			ALGS[a].nome, tipos[k], n,
 			tempo / repeticoes,
 			comparacoes / repeticoes,
 			trocas / repeticoes);
