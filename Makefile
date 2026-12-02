@@ -36,3 +36,11 @@ clean:
 -include $(ALL_OBJS:.o=.d)
 
 .PHONY: all test clean
+
+# Analise estatica
+cppcheck:
+	cppcheck --enable=warning,style,performance,portability --std=c11 \
+		--inline-suppr --suppress=missingIncludeSystem src tests 2> docs/cppcheck_bruto.txt
+	@echo "Resultados em docs/cppcheck_bruto.txt"
+
+
