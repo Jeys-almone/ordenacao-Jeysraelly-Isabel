@@ -67,3 +67,12 @@ profile:
 	@echo "Profiling gerado em docs/perfil_bruto.txt"
 
 
+# Benchmark dos algoritmos
+bench:
+	$(CC) $(CFLAGS) -o sort_bench src/bench.c $(ALG_SRCS)
+	./sort_bench > docs/benchmark.csv
+	@echo "Resultados em docs/benchmark.csv"
+
+.PHONY: bench
+
+
