@@ -53,3 +53,17 @@ coverage: clean test
 	@mkdir -p docs/gcov
 	( gcov -o src/basicos src/basicos/*.c; gcov -o src/avancados src/avancados/*.c) | tee docs/gcov/resumo.txt
 	mv *.gcov docs/gcov/
+
+# Configuracao do profiling
+PROFILE_FLAGS = -pg -g -O0
+
+N ?=50000
+ALG ?=
+
+profile:
+	$(CC) $(WARN) $(PROFILE_FLAGS) -o sort_profile $(SRCS)
+	./sort_profile $(N) $(ALG)
+	gprof sort_profile gmon.out > docs/perfil_bruto.txt
+	@echo "Profiling gerado em docs/perfil_bruto.txt"
+
+
