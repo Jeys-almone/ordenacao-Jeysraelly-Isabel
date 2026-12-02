@@ -9,12 +9,15 @@ ALG_SRCS = src/basicos/bubble.c src/basicos/selection.c src/basicos/insertion.c 
 SRCS      = src/main.c $(ALG_SRCS)
 OBJS      = $(SRCS:.c=.o)
 TEST_SRCS = tests/test_basic.c $(ALG_SRCS)
+BENCH_SRCS =  src/bench.c $(ALG_SRCS)
 TEST_OBJS = $(TEST_SRCS:.c=.o)
+BENCH_OBJS = $(BENCH_SRCS:.c=.o)
 
-ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS))
+ALL_OBJS = $(sort $(OBJS) $(TEST_OBJS) $(BENCH_OBJS))
 
 TARGET      = sort_main
 TEST_TARGET = test_basic
+BENCH_TARGET = bench_sort
 
 all: $(TARGET)
 
@@ -22,6 +25,9 @@ $(TARGET): $(OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
 $(TEST_TARGET): $(TEST_OBJS)
+	$(CC) $(CFLAGS) -o $@ $^
+	
+$(BENCH_TARGET): $(BENCH_OBJS)
 	$(CC) $(CFLAGS) -o $@ $^
 
 test: $(TEST_TARGET)
@@ -31,11 +37,12 @@ test: $(TEST_TARGET)
 	$(CC) $(CFLAGS) $(DEPFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(ALL_OBJS) $(ALL_OBJS:.o=.d) $(TARGET) $(TEST_TARGET)
+	rm -f $(ALL_OBJS) $(ALL_OBJS:.o=.d) $(TARGET) $(TEST_TARGET) $(BENCH_TARGET) sort_profile *.gcov gmon.out
+	find . \( -name '*.gcda' -o -name '*.gcno' \) -delete
+
 
 -include $(ALL_OBJS:.o=.d)
 
-.PHONY: all test clean
 
 # Analise estatica
 cppcheck:
@@ -53,6 +60,9 @@ coverage: clean test
 	@mkdir -p docs/gcov
 	( gcov -o src/basicos src/basicos/*.c; gcov -o src/avancados src/avancados/*.c) | tee docs/gcov/resumo.txt
 	mv *.gcov docs/gcov/
+	rm -f $(ALL_OBJS) $(ALL_OBJS:.o=.d) $(TEST_TARGET)
+	find . \( -name '*.gcda' -o -name '*.gcno' \) -delete
+	@echo "Relatórios .gcov e resumo em docs/gcov/"
 
 # Configuracao do profiling
 PROFILE_FLAGS = -pg -g -O0
@@ -68,11 +78,10 @@ profile:
 
 
 # Benchmark dos algoritmos
-bench:
-	$(CC) $(CFLAGS) -o sort_bench src/bench.c $(ALG_SRCS)
-	./sort_bench > docs/resultados.csv
+bench: $(BENCH_TARGET)
+	./$(BENCH_TARGET) > docs/resultados.csv
 	@echo "Resultados em docs/resultados.csv"
 
-.PHONY: bench
+.PHONY: all test clean cppcheck coverage profile bench
 
 

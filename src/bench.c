@@ -34,7 +34,7 @@ static void geraEntrada(int v[], int n, const char *tipo) {
 }
 
 int main(void) {
-	int tamanhos[] = {1000, 5000, 10000, 50000, 500000};
+	const int tamanhos[] = {1000, 5000, 10000, 50000, 500000};
 	const char *tipos[] = {
 		"aleatorio", "crescente", "decrescente"
 	};
