@@ -102,4 +102,4 @@ comando termina com código de saída diferente de zero.
 - [Uso de IA](docs/uso-ia.md)
 
 ## Vídeo
-
+https://drive.google.com/drive/folders/1N90bYP5N-qMXoFXLkyzBGAQF4lCkETf7?usp=sharing 
